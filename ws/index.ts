@@ -19,6 +19,12 @@ app.get("/", (_, res) => {
 wss.on("connection", (ws) => {
   console.log("user connected ", ws.id);
 
+  ws.on("message", (data) => {
+    console.log("on message ", data);
+    // ws.broadcast.emit("message", data); // for sedning to everyone except present on
+    wss.emit("message", data); // for sedning to eveyone
+  })
+
   ws.on("disconnect", (ws) => {
     console.log("user disconnected ", ws);
   });
